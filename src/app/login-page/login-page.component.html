@@ -1,0 +1,55 @@
+<div class="relative flex items-center justify-center min-h-screen bg-gray-50">
+
+    <!-- 🔘 Top Right Switch Button -->
+    <div class="absolute top-6 right-6">
+        <button (click)="togglePortal()"
+            class="px-4 py-2 text-sm text-gray-700 bg-gray-100 border border-gray-300 rounded-full hover:bg-gray-200 transition duration-150"
+            [attr.aria-label]="'Switch to ' + (activePortal === 'user' ? 'Carrier' : 'User') + ' Portal'">
+            {{ portalButtonText }}
+        </button>
+    </div>
+
+    <!-- 🧩 Centered Login Form -->
+    <div class="w-full max-w-md bg-white p-8 rounded-2xl ">
+        <h1 class="text-2xl font-bold text-gray-900 mb-10 text-center">
+            Login to your {{ activePortal === 'user' ? 'User' : 'Carrier' }} account
+        </h1>
+        <form>
+
+            <!-- Username -->
+            <div class="mb-6">
+                <label for="username" class="block text-base font-small text-gray-900 mb-2">
+                    Username
+                </label>
+                <input type="text" id="username" name="username" placeholder="Enter your username" required
+                    class="input-primary">
+            </div>
+
+            <!-- Password -->
+            <div class="mb-8">
+                <label for="password" class="block text-base font-small text-gray-900 mb-2">
+                    Password
+                </label>
+                <div class="relative">
+                    <input [type]="passwordFieldType" id="password" name="password" placeholder="Enter your password"
+                        required
+                        class="input-primary">
+
+                    <span (click)="togglePasswordVisibility()"
+                        class="absolute inset-y-0 right-0 flex items-center pr-4 cursor-pointer text-gray-400 hover:text-gray-600">
+                        <span *ngIf="passwordFieldType === 'password'">👁️</span>
+                        <span *ngIf="passwordFieldType === 'text'">🔒</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Login Button -->
+            <button
+                class="btn-primary">
+                Login
+            </button>
+
+        </form>
+    </div>
+
+</div>
